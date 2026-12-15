@@ -95,7 +95,7 @@ def extract_workshops(cv_path: Path) -> List[Dict[str, str]]:
     # Find the workshops section (under \underline{Workshops})
     # Look for the enumerate environment after \underline{Workshops}
     workshop_section = re.search(
-        r'\\underline\{Workshops\}.*?\\begin\{enumerate\}(.*?)\\end\{enumerate\}',
+        r'\\underline\{Workshops[^}]*\}.*?\\begin\{enumerate\}(.*?)\\end\{enumerate\}',
         content,
         re.DOTALL
     )
@@ -116,7 +116,7 @@ def extract_workshops(cv_path: Path) -> List[Dict[str, str]]:
         item_text = ' '.join(item_text.split())
         if item_text:
             parsed = parse_workshop_item(item_text)
-            if parsed['organization']:
+            if parsed['organization'] and parsed['role']:
                 workshops.append(parsed)
     
     return workshops
