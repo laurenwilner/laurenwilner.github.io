@@ -163,7 +163,7 @@ def format_courses_markdown(courses: List[Dict[str, str]]) -> str:
     # Start with CSS style matching presentations
     content = "<style>\n"
     content += ".presentation-item { margin-bottom: 1rem; font-size: 0.9em; }\n"
-    content += ".presentation-item h2 { font-size: 1.1em; margin-top: 1.5rem; margin-bottom: 0.5rem; }\n"
+    content += ".presentation-item h3 { font-size: 1.1em; margin-top: 1.5rem; margin-bottom: 0.5rem; }\n"
     content += ".presentation-item p { margin: 0.25rem 0; }\n"
     content += "</style>\n\n"
     
@@ -188,7 +188,7 @@ def format_courses_markdown(courses: List[Dict[str, str]]) -> str:
         role_date_str = ', '.join(role_date_parts) if role_date_parts else ""
         
         content += f"<div class=\"presentation-item\">\n"
-        content += f"<h2>{course_name}</h2>\n"
+        content += f"<h3>{course_name}</h3>\n"
         
         if role_date_str:
             content += f"<p><strong>{role_date_str}</strong></p>\n"

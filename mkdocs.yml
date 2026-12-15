@@ -5,9 +5,10 @@ nav:
   - Presentations: presentations/index.md
   - Software Packages: packages/index.md
   - Publications: publications/publications.md
-  - Teaching: 
-      - Courses: teaching/courses.md
-      - Workshops: teaching/workshops.md
+  - Teaching: teaching/index.md
+exclude_docs: |
+  teaching/workshops.md
+  teaching/courses.md
 theme:
   name: material
   palette:

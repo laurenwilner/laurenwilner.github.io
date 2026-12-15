@@ -78,7 +78,7 @@ jobs:
 
       - name: Generate Publications Page
         run: |
-          python3 scripts/bibtex_to_markdown.py cv_tex/references.bib docs/publications/publications.md
+          python3 scripts/bibtex_to_markdown.py cv_tex/references.bib docs/publications/publications.md cv_tex/references_ur.bib
           echo "Generated publications page from BibTeX"
 
       - name: Generate Presentations Pages

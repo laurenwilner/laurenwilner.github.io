@@ -46,7 +46,11 @@ def clean_latex(text: str) -> str:
     
     # Remove any remaining standalone braces (but preserve markdown formatting)
     # Only remove braces that don't contain markdown stars
-    value = re.sub(r'\{([^*{}]+)\}', r'\1', value)
+    for _ in range(max_iterations):
+        new_value = re.sub(r'\{([^*{}]+)\}', r'\1', value)
+        if new_value == value:
+            break
+        value = new_value
     
     return value
 
@@ -137,16 +141,20 @@ def format_author(author_str: str, max_authors: int = 20) -> str:
     authors = re.split(r'\s+and\s+', author_str)
     formatted = []
     for author in authors:
-        author = author.strip()
-        # Handle "Last, First" or "First Last" format
+        author = author.strip().rstrip(',').strip()
+        bold = author.startswith('**') and author.endswith('**') and len(author) > 4
+        if bold:
+            author = author[2:-2].strip()
+        # Handle "Last, First" or "First Last" format; initials-only first names stay after the surname
         if ',' in author:
-            parts = [p.strip() for p in author.split(',', 1)]
-            if len(parts) == 2:
-                formatted.append(f"{parts[1]} {parts[0]}")
+            last, first = [p.strip() for p in author.split(',', 1)]
+            if re.fullmatch(r'[A-Z]{1,3}', first.replace('.', '').replace(' ', '')):
+                name = f"{last} {first}"
             else:
-                formatted.append(author)
+                name = f"{first} {last}"
         else:
-            formatted.append(author)
+            name = author
+        formatted.append(f"**{name}**" if bold else name)
     
     # Limit to max_authors, add "et al." if more
     if len(formatted) > max_authors:
@@ -167,13 +175,13 @@ def format_entry(entry: Dict[str, str]) -> str:
     # Get authors
     authors = fields.get('author', '')
     if authors:
-        authors = format_author(authors, max_authors=20)
+        authors = format_author(authors, max_authors=20).rstrip('.')
     
     # Get journal/booktitle
     journal = fields.get('journal', '') or fields.get('booktitle', '')
     
-    # Get year
-    year = fields.get('year', '')
+    # Get year (biblatex entries may only have date = {YYYY-MM-DD})
+    year = fields.get('year', '') or fields.get('date', '')[:4]
     
     # Get volume, number, pages
     volume = fields.get('volume', '')
@@ -256,78 +264,42 @@ def parse_bibtex_file(bibtex_path: Path) -> List[Dict[str, str]]:
     
     return entries
 
-def generate_markdown(entries: List[Dict[str, str]], header: str = "[Google Scholar](https://scholar.google.com/citations?hl=en&user=rLX9LVYAAAAJ&view_op=list_works&sortby=pubdate)\n\n") -> str:
-    """Generate Markdown from BibTeX entries."""
-    # Month name to number mapping
-    month_map = {
-        'jan': 1, 'january': 1,
-        'feb': 2, 'february': 2,
-        'mar': 3, 'march': 3,
-        'apr': 4, 'april': 4,
-        'may': 5,
-        'jun': 6, 'june': 6,
-        'jul': 7, 'july': 7,
-        'aug': 8, 'august': 8,
-        'sep': 9, 'september': 9,
-        'oct': 10, 'october': 10,
-        'nov': 11, 'november': 11,
-        'dec': 12, 'december': 12
-    }
-    
-    # Sort by year-month (newest first), then by title
-    def sort_key(entry):
-        year = entry['fields'].get('year', '0')
-        month = entry['fields'].get('month', '')
-        
-        try:
-            year_int = int(year)
-        except:
-            year_int = 0
-        
-        # Convert month to number
-        month_int = 0
-        if month:
-            month_lower = month.lower().strip()
-            # Remove braces if present
-            month_lower = month_lower.strip('{}')
-            # Try to parse as number first
-            try:
-                month_int = int(month_lower)
-            except:
-                # Try month name
-                month_int = month_map.get(month_lower, 0)
-        
-        title = entry['fields'].get('title', '').lower()
-        # Sort by -year, -month (newest first), then title
-        return (-year_int, -month_int, title)
-    
-    entries.sort(key=sort_key)
-    
+def generate_markdown(entries: List[Dict[str, str]], under_review: Optional[List[Dict[str, str]]] = None, header: str = "[Google Scholar](https://scholar.google.com/citations?hl=en&user=rLX9LVYAAAAJ&view_op=list_works&sortby=pubdate)\n\n") -> str:
+    """Generate Markdown from BibTeX entries, keeping the .bib file order (matches the CV, which uses sorting=none)."""
     lines = [header]
     for entry in entries:
-        formatted = format_entry(entry)
-        lines.append(formatted)
+        lines.append(format_entry(entry))
         lines.append('')  # Blank line between entries
+    
+    if under_review:
+        lines.append('## Under review\n')
+        for entry in under_review:
+            lines.append(format_entry(entry))
+            lines.append('')
     
     return '\n'.join(lines)
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: bibtex_to_markdown.py <input.bib> <output.md>")
+        print("Usage: bibtex_to_markdown.py <input.bib> <output.md> [under_review.bib]")
         sys.exit(1)
     
     bibtex_path = Path(sys.argv[1])
     output_path = Path(sys.argv[2])
+    under_review_path = Path(sys.argv[3]) if len(sys.argv) > 3 else None
     
     if not bibtex_path.exists():
         print(f"Error: {bibtex_path} not found")
         sys.exit(1)
     
     entries = parse_bibtex_file(bibtex_path)
-    markdown = generate_markdown(entries)
+    under_review = []
+    if under_review_path and under_review_path.exists():
+        under_review = parse_bibtex_file(under_review_path)
+    markdown = generate_markdown(entries, under_review)
     
     output_path.write_text(markdown, encoding='utf-8')
-    print(f"Generated {len(entries)} publications in {output_path}")
+    print(f"Generated {len(entries)} publications ({len(under_review)} under review) in {output_path}")
 
 if __name__ == '__main__':
     main()

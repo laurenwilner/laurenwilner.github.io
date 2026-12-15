@@ -167,7 +167,7 @@ def update_workshops_page(workshops: List[Dict[str, str]], workshops_md_path: Pa
     """Update the workshops.md file with the extracted workshops list."""
     if not workshops_md_path.exists():
         print(f"Warning: {workshops_md_path} not found, creating new file")
-        content = f"<h2>Git and GitHub for Public Health</h2>\n\n"
+        content = f"<h3>Git and GitHub for Public Health</h3>\n\n"
         content += f"*Co-developed with Dr. Corinne Riddell (UC Berkeley)*\n\n"
         content += f"This workshop has been taught at the following locations:\n\n"
         content += format_workshop_list(workshops)
@@ -182,8 +182,8 @@ def update_workshops_page(workshops: List[Dict[str, str]], workshops_md_path: Pa
     # Read existing content
     content = workshops_md_path.read_text(encoding='utf-8')
     
-    # Replace the title format from **title** to <h2>title</h2>
-    content = re.sub(r'\*\*Git and GitHub for Public Health\*\*', '<h2>Git and GitHub for Public Health</h2>', content)
+    # Normalize the title to <h3>title</h3>
+    content = re.sub(r'\*\*Git and GitHub for Public Health\*\*|<h2>Git and GitHub for Public Health</h2>', '<h3>Git and GitHub for Public Health</h3>', content)
     
     # Replace "Workshop Description:" with bold version
     content = re.sub(r'^Workshop Description:', '**Workshop Description:**', content, flags=re.MULTILINE)

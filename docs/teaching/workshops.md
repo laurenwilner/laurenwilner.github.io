@@ -1,4 +1,4 @@
-<h2>Git and GitHub for Public Health</h2>
+<h3>Git and GitHub for Public Health</h3>
 
 *Co-developed with Dr. Corinne Riddell (UC Berkeley)*
 <br/> 
