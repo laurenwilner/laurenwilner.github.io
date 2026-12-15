@@ -67,7 +67,10 @@ def parse_presentation_line(line: str) -> Dict[str, str]:
     # Location is typically at the end: City, ST or City, Country
     location_match = re.search(r'([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*),?\s*([A-Z]{2}|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)\s*$', temp_line)
     location = ''
-    if location_match:
+    if conference_match:
+        after_conference = re.sub(r'\\hfill.*$', '', line[conference_match.end():])
+        location = clean_latex(after_conference).lstrip('.').strip()
+    elif location_match:
         city = location_match.group(1)
         state_country = location_match.group(2)
         location = f"{city}, {state_country}"
@@ -76,11 +79,9 @@ def parse_presentation_line(line: str) -> Dict[str, str]:
     # Pattern: Authors. Title. Conference. Location
     # Remove conference and location markers first
     work_line = line
-    # Remove \textit{Conference}.
     if conference_match:
-        work_line = re.sub(r'\\textit\{[^}]+\}\.?', '', work_line)
-    # Remove location (we already extracted it)
-    if location:
+        work_line = line[:conference_match.start()]
+    elif location:
         work_line = re.sub(re.escape(location), '', work_line)
     # Remove year
     work_line = re.sub(r'\\hfill\s+\d{4}', '', work_line)

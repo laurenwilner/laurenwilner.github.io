@@ -1,10 +1,31 @@
-# Presentations and posters
+# Presentations
 
 <style>
 .presentation-item { margin-bottom: 1rem; font-size: 0.9em; }
 .presentation-item h2 { font-size: 1.1em; margin-top: 1.5rem; margin-bottom: 0.5rem; }
 .presentation-item p { margin: 0.25rem 0; }
 </style>
+
+<div class="presentation-item">
+<h2>SatSummit (2026)</h2>
+<p><strong>Novel approaches for a satellite-informed pipeline to collect, analyze, and archive evacuation data in the wake of a climate disaster</strong></p>
+<p><strong>Wilner LB</strong>, Geraty S, Casey JA</p>
+<p><em>St. Louis, MO</em></p>
+</div>
+
+<div class="presentation-item">
+<h2>International Society for Environmental Epidemiology (ISEE) (2026)</h2>
+<p><strong>A generalizable and configurable interrupted time series framework and analytical pipeline for environmental epidemiology applied to the 2025 Los Angeles Fires</strong></p>
+<p><strong>Wilner LB</strong>, Casey JA, Schwarz L, Lee G, Gu M, Frankland TB, Tartof S, Benmarhnia T, Dey A</p>
+<p><em>Munich, Germany</em></p>
+</div>
+
+<div class="presentation-item">
+<h2>International Society for Environmental Epidemiology (ISEE) North America Chapter (NAC) (2026)</h2>
+<p><strong>Disentangling drivers of healthcare utilization after the 2025 Los Angeles wildfires</strong></p>
+<p><strong>Wilner LB</strong>, Dey AK, Gu YM, Frankland TB, Lee GS, Childs M, Schwarz L, McBrien H, Lewin B, Curran SR, Tartof SY, Benmarhnia T, Casey JA</p>
+<p><em>Baltimore, MD</em></p>
+</div>
 
 <div class="presentation-item">
 <h2>International Society for Environmental Epidemiology (ISEE) (2025)</h2>

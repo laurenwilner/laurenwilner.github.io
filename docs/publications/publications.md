@@ -1,15 +1,22 @@
 [Google Scholar](https://scholar.google.com/citations?hl=en&user=rLX9LVYAAAAJ&view_op=list_works&sortby=pubdate)
 
 
-**Wilner LB**, Piepmeier L, Gordon M, Steiger BB, Northrop AJ, McBrien H, Shea B, Meltzer BY, Bedi NS, Blake EM, Benmarhnia T, Braun D, Casey JA. **Two and a half decades of United States wildfire burn zone disaster data, 2000-2025**. *Scientific Data*. 2025
+Lauren Blair Wilner, Arnab K. Dey, Yuqian M. Gu, Timothy B. Frankland, Gina S. Lee, Marissa Childs, Lara Schwarz, Heather McBrien, Bruno Lewin, Sara R. Curran, Sara Y. Tartof, Tarik Benmarhnia, Joan A. Casey. **Healthcare Utilization Following the 2025 LA Fires: Wildfire Smoke Exposure and Evacuation Impacts**. *Environmental Health Perspectives*. 2026. doi: [10.1021/EHP.6c00717](https://doi.org/10.1021/EHP.6c00717)
+
+Lauren Blair Wilner, Caitlin G Jones-Ngo, Chen Chen, Bethany Kwoka, Vivian Do, Joel D Kaufman, Laura C Myers, Tarik Benmahrnia, Joan A Casey. **Co-exposure to planned power outages and wildfire PM2. 5 and acute healthcare utilization in California: A time-stratified case-crossover study**. *PLoS medicine*. 2026. 23(10). pp. e1005270
+
+LB** **Wilner, Weipeng Zhou, Philip M. Hurvitz, Anne V. Moudon, Bumjoon Kang, Brian E. Saelens, Jimmy Phuong, Matthew Dekker, Stephen J. Mooney. **Walkboutr: Extracting “Walk Bouts” from GPS and
+Accelerometry Data for Physical Activity Research**. 2026. [https://population-dynamics-lab.csde.washington.edu/the-denominator/2026/wilner_walkboutr/](https://population-dynamics-lab.csde.washington.edu/the-denominator/2026/wilner_walkboutr/)
+
+LB** **Wilner, L Piepmeier, M Gordon, BB Steiger, AJ Northrop, H McBrien, B Shea, GY Meltzer, NS Bedi, EM Blake, T Benmahrnia, D Braun, JA Casey. **Two and a half decades of United States wildfire burn zone disaster data, 2000-2025**. *Nature Scientific Data*. 2025. 12. doi: [10.1038/s41597-025-06226-8](https://doi.org/10.1038/s41597-025-06226-8)
+
+L Piepmeier, JA Casey, LB** **Wilner. **United States wildfire burn zone disaster data, 2000 to 2025**. *Scientific Data*. 2025. doi: [10.7910/DVN/DWILBW](https://doi.org/10.7910/DVN/DWILBW)
 
 McBrien H, Casey JA, Chillrud LG, Flores NM, **Wilner LB**. **popexposure: An open-source Python package to find the number of people residing near environmental hazards quickly and efficiently**. 2025. doi: [10.1101/2025.10.19.25338326](https://doi.org/10.1101/2025.10.19.25338326)
 
 Hamra GB, Buller ID, Riddell CA, **Wilner LB**, Brown Audrey, MacNell NS. **Advancing Reproducible Research Through Version Control Technology**. *Epidemiology*. 2025. 36(3). pp. 344. doi: [10.1097/EDE.0000000000001845](https://doi.org/10.1097/EDE.0000000000001845)
 
 AJ Northrop, Do V, Flores NM, **Wilner LB**, Sheffield PE, JA Casey. **Power Outages and Carbon Monoxide Poisoning in Children**. *Pediatrics*. 2025. 155(6). pp. e2024068213. doi: [10.1542/peds.2024-068213](https://doi.org/10.1542/peds.2024-068213)
-
-Casey JA, Gu YM, Schwarz L, Frankland TB, **Wilner LB**, McBrien H, Flores NM, Dey AK, GS Lee, Chen C, Benmarhnia T, Tartof SY. **The 2025 Los Angeles Wildfires and Outpatient Acute Healthcare Utilization**. *medRxiv*. 2025. pp. 2025.03.13.25323617. doi: [10.1101/2025.03.13.25323617](https://doi.org/10.1101/2025.03.13.25323617)
 
 Dieleman JL et al.. **Tracking US Health Care Spending by Health Condition and County**. *JAMA*. 2025. 333(12). pp. 1051--1061. doi: [10.1001/jama.2024.26790](https://doi.org/10.1001/jama.2024.26790)
 
@@ -56,3 +63,5 @@ Langlois BK, Suri DJ, **Wilner LB**, Walton SM, Chui KKH, Caiafa KR, Rogers BL. 
 Rogers BL, **WilnerLB**, Maganga G, Walton SM, Suri DJ, Langlois BK, Chui KKH, Boiteau JM, Vosti SA, Webb P. **Program changes are effective and cost-effective in increasing the amount of oil used in preparing corn soy blend porridge for treatment of moderate acute malnutrition in Malawi**. *Maternal & Child Nutrition*. 2017. 13(4). pp. e12393. doi: [10.1111/mcn.12393](https://doi.org/10.1111/mcn.12393)
 
 **Wilner LB**, Wells E, Ritter M, Casimir JM, Chui KKH, Lantagne D. **Sustained use in a relief-to-recovery household water chlorination program in Haiti: comparing external evaluation findings with internal supervisor and community health worker monitoring data**. *Journal of Water, Sanitation and Hygiene for Development*. 2017. 7(1). doi: [10.2166/washdev.2017.035](https://doi.org/10.2166/washdev.2017.035)
+
+JA Casey, YM Gu, L Schwarz, TB Frankland, LB** **Wilner, H McBrien, NM Flores, AK Dey, GS Lee, C Chen, T Benmahrnia, SY Tartof. **The 2025 Los Angeles Wildfires and Outpatient Acute Health Care Utilization**. *JAMA Health Forum*. 6(11). pp. e254632. doi: [10.1001/jamahealthforum.2025.4632](https://doi.org/10.1001/jamahealthforum.2025.4632)

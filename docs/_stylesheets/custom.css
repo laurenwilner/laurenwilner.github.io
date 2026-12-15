@@ -4,6 +4,10 @@
   --md-primary-fg-color--dark: #2d3819;
   --md-accent-fg-color: #445626;
   --md-accent-fg-color--transparent: rgba(68, 86, 38, 0.1);
+  --md-text-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --site-cream: #f4f3ec;
+  --site-ink: #3b4757;
 }
 
 [data-md-color-primary="custom"] {
@@ -13,28 +17,186 @@
   --md-accent-fg-color: #445626;
 }
 
-/* Override Material theme colors */
-.md-header {
-  background-color: #445626;
+/* Light mode: cream page, dark slate text */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--site-cream);
+  --md-default-fg-color: var(--site-ink);
+  --md-default-fg-color--light: #5b6676;
+  --md-typeset-color: var(--site-ink);
+  --md-typeset-a-color: #445626;
 }
 
-.md-tabs {
-  background-color: #445626;
+/* Header and tabs blend into the page instead of a colored bar */
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-tabs {
+  background-color: var(--site-cream);
+  color: var(--site-ink);
 }
 
-.md-nav__link--active {
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+[data-md-color-scheme="default"] .md-footer,
+[data-md-color-scheme="default"] .md-footer-meta {
+  --md-footer-bg-color: var(--site-cream);
+  --md-footer-bg-color--dark: var(--site-cream);
+  --md-footer-fg-color: #5b6676;
+  --md-footer-fg-color--light: #5b6676;
+  --md-footer-fg-color--lighter: #8a93a0;
+}
+
+.md-header,
+.md-header--shadow {
+  box-shadow: none;
+}
+
+.md-header__button.md-logo {
+  display: none;
+}
+
+.md-header__topic:first-child {
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.md-tabs__link {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  opacity: 1;
   color: #445626;
 }
 
+[data-md-color-scheme="slate"] .md-tabs__link--active,
+[data-md-color-scheme="slate"] .md-tabs__link:hover {
+  color: #a9c07f;
+}
+
+.md-nav__link--active,
 .md-nav__link:hover {
   color: #445626;
 }
 
-a {
-  color: #7a9665;
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-a:hover {
+/* Homepage */
+.md-typeset .home {
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+  max-width: 60rem;
+  margin: 2.5rem auto 3rem;
+}
+
+.md-typeset .home__text {
+  flex: 1 1 55%;
+}
+
+.md-typeset .home__headline {
+  margin: 0 0 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .home__text p {
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.md-typeset .home__photo {
+  flex: 0 0 38%;
+}
+
+.md-typeset .home__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 45% center;
+}
+
+.md-typeset .home__social {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.md-typeset .home__social a {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .home__social a:hover {
   color: #445626;
 }
 
+.md-typeset .home__social svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+/* Software packages page */
+.md-typeset .package {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  max-width: 50rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .package:last-of-type {
+  border-bottom: none;
+}
+
+.md-typeset .package img {
+  flex-shrink: 0;
+  width: 7rem;
+  height: auto;
+}
+
+.md-typeset .package h2 {
+  margin: 0 0 0.25rem;
+}
+
+.md-typeset .package p {
+  margin: 0.4rem 0;
+}
+
+.md-typeset .package__meta {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+}
+
+.md-typeset .package__links a {
+  margin-right: 1.25rem;
+}
+
+@media (max-width: 60em) {
+  .md-typeset .home {
+    flex-direction: column-reverse;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .md-typeset .home__photo {
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  .md-typeset .home__headline {
+    font-size: 1.6rem;
+  }
+}

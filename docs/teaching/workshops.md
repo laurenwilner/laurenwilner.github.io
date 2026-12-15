@@ -8,6 +8,7 @@
 This workshop has been taught at the following locations:  
 
 - California Department of Public Health (May 2025)
+- Dr. Elizabeth Rose Mayeda's research lab at University of Washington (December 2025)
 - Dr. Joan Casey's research lab at University of Washington (November 2025, September 2024)
 - Dr. Tarik Benmahrnia's research lab at University of California San Diego (April 2025)
 - Society for Epidemiologic Research (June 2025, June 2024)
